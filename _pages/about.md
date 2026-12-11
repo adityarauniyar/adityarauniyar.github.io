@@ -17,11 +17,13 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
-I work at [Aurora Innovation](https://aurora.tech/) on simulation-driven autonomy, building the future of scalable deployment of autonomous systems.
+I build the brains and environments that power Physical AI. From first principles, a robot is anything that can sense, reason, and act, and every robot improves through the same loop: collect, curate, train, validate, deploy, observe, repeat. Whoever turns that loop fastest wins, but only if it is built on safety.
 
-I graduated with a Master's in Robotics from the [Robotics Institute, Carnegie Mellon University](https://www.ri.cmu.edu/). My thesis, [Towards Views for 4D Scene Understanding](https://publications.ri.cmu.edu/vp4d-view-planning-for-3d-and-4d-scene-understanding), focused on coordinating among autonomous agents with perceptual negotiation in the human world.
+Today at [Aurora Innovation](https://aurora.tech/), I work on the stage I believe is the crux: **validation**. I mine high-entropy events to surface the real world's "unknown unknowns" and build AI agents that turn failures into simulation scenarios and triage the results, so a small team can validate at the pace of a large one. The release decision stays with humans, because a loop is only as fast as the trust in what it ships.
 
-During my time at CMU, I led the Reidentification team for the [DARPA Triage Challenge](https://www.darpa.mil/research/challenges/darpa-triage-challenge) as part of [Team Chiron](https://teamchiron.ai/), and co-developed [AirStack](https://docs.theairlab.org/main/docs/) — a modular autonomy stack with closed-loop simulation for embodied AI.
+That instinct for uncertainty took shape at the [Robotics Institute, Carnegie Mellon University](https://www.ri.cmu.edu/), where my [thesis](https://publications.ri.cmu.edu/vp4d-view-planning-for-3d-and-4d-scene-understanding) advanced multi-agent reinforcement learning and uncertainty estimation to optimize fleet performance, teaching robots to know what they don't know. There I co-developed [AirStack](https://docs.theairlab.org/main/docs/), a closed-loop simulation platform on NVIDIA Isaac Sim where robots learn by doing, and led the Re-identification Team for the [DARPA Triage Challenge](https://www.darpa.mil/research/challenges/darpa-triage-challenge) with [Team Chiron](https://teamchiron.ai/), whose night courses taught me to let physics choose the sensors.
+
+Before that, I engineered robust infrastructure connecting edge devices to the cloud. My robotics journey began in 2015 with hands-on design, controls, and sensing, and as a former U19 international league athlete, I learned that endurance and fast iteration win. That is what I bring to small, deeply technical teams building safe autonomy.
 
 My research was influenced by [Prof. Sebastian Scherer](https://theairlab.org/team/sebastian/) (pioneer of field robotics) and [Prof. Katia Sycara](https://www.cs.cmu.edu/~sycara/) (pioneer of advanced agents). 
 
