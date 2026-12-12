@@ -1,3 +1,27 @@
+<!-- Video popup styles: 20% taller than 16:9 (56.25% x 1.2 = 67.5%), and theme colors for dark mode -->
+<style>
+  .embed-responsive.video-popup-tall::before { padding-top: 67.5%; }
+  /* Follow the site's light/dark theme */
+  .video-popup .modal-content { background-color: var(--global-card-bg-color); color: var(--global-text-color); border: 1px solid var(--global-divider-color); }
+  .video-popup .modal-header { border-bottom-color: var(--global-divider-color); }
+  .video-popup .modal-title { color: var(--global-text-color); }
+  .video-popup .close { color: var(--global-text-color); text-shadow: none; opacity: 0.7; }
+  .video-popup .close:hover { color: var(--global-theme-color); opacity: 1; }
+</style>
+<!-- Video popup: move the dialog to <body> so it layers correctly, load the video only when opened, stop it on close -->
+<script type="text/javascript">
+  $(function () {
+    $('.video-popup').appendTo('body')
+      .on('show.bs.modal', function () {
+        var f = $(this).find('iframe');
+        if (!f.attr('src')) f.attr('src', f.data('src'));
+      })
+      .on('hidden.bs.modal', function () {
+        $(this).find('iframe').removeAttr('src');
+      });
+  });
+</script>
+
 {% if site.enable_tooltips %}
   <!-- Enable Tooltips -->
   <script type="text/javascript">

@@ -150,6 +150,24 @@
           {%- if entry.html %}
             <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
           {%- endif %}
+          {%- if entry.video %}
+            <a class="btn btn-sm z-depth-0 video-popup-btn" role="button" href="#" data-toggle="modal" data-target="#video-{{ entry.key }}">Video</a>
+            <div class="modal fade video-popup" id="video-{{ entry.key }}" tabindex="-1" role="dialog" aria-labelledby="video-{{ entry.key }}-title" aria-hidden="true">
+              <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="video-{{ entry.key }}-title">{{ entry.title }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                  </div>
+                  <div class="modal-body p-0">
+                    <div class="embed-responsive embed-responsive-16by9 video-popup-tall">
+                      <iframe class="embed-responsive-item" data-src="{{ entry.video }}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="{{ entry.title }} video"></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endif %}
           {%- if entry.pdf %}
             {% if entry.pdf contains '://' -%}
             <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
