@@ -22,6 +22,73 @@
   });
 </script>
 
+<!-- Card popup: on the home page, each publication/project and event is a card; clicking it opens the details
+     in a popup with the image (or video) on the left and the text on the right -->
+<div class="modal fade video-popup card-popup" id="card-popup" tabindex="-1" role="dialog" aria-labelledby="card-popup-title" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="card-popup-title"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="card-popup-grid">
+          <div class="card-popup-media"></div>
+          <div class="card-popup-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  $(function () {
+    var $popup = $('#card-popup'), $title = $popup.find('.modal-title'),
+        $media = $popup.find('.card-popup-media'), $text = $popup.find('.card-popup-text');
+
+    function videoFrame(url, title) {
+      // A LinkedIn post embed shows the whole post (text + video): give it its full height so it never scrolls inside
+      if (url.indexOf('linkedin.com/embed') !== -1) {
+        return $('<iframe class="linkedin-embed" allow="autoplay; fullscreen; encrypted-media" allowfullscreen scrolling="no"></iframe>')
+          .attr({ 'data-src': url, title: title + ' video' });
+      }
+      return $('<div class="embed-responsive embed-responsive-16by9 video-popup-tall"></div>').append(
+        $('<iframe class="embed-responsive-item" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>')
+          .attr({ 'data-src': url, title: title + ' video' }));
+    }
+
+    function openPublication($li) {
+      var $row = $li.children('.row'), $info = $row.children('[id]'), title = $info.children('.title').text();
+      $title.text(title);
+      $media.empty().append($row.data('video') ? videoFrame($row.data('video'), title)
+                                               : $row.find('.preview img').first().clone().removeAttr('width height onerror'));
+      var $copy = $info.clone(true).removeAttr('id').removeClass('col-sm-8 col-sm-10');
+      $copy.children('.title').remove();
+      $copy.find('.video-popup-btn').remove();
+      $text.empty().append($('<div class="publications"><ol class="bibliography"><li></li></ol></div>').find('li').append($copy).end());
+    }
+
+    function openEvent($box) {
+      var $desc = $box.find('.photo-description');
+      $title.html($desc.find('h3').html());
+      $media.empty().append($box.find('.photo img').first().clone());
+      $text.empty().append($desc.children().not('h3').clone());
+    }
+
+    $('.tab-content .publications ol.bibliography > li, .tab-content .events-section .photo-container')
+      .attr({ tabindex: 0, role: 'button' })
+      .on('click keydown', function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        if ($(e.target).closest('a, button, .modal').length) return;
+        e.preventDefault();
+        var $card = $(this);
+        $card.is('li') ? openPublication($card) : openEvent($card);
+        $popup.modal('show');
+      });
+
+    $popup.on('hidden.bs.modal', function () { $media.empty(); $text.empty(); });
+  });
+</script>
+
 {% if site.enable_tooltips %}
   <!-- Enable Tooltips -->
   <script type="text/javascript">
